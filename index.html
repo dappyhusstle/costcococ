@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Claim Your $750 Costco Reward — Step 2 of 2</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { background: #f4f6f8; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1a1a1a;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 430px;
+    margin: 0 auto;
+    background: #ffffff;
+    min-height: 100vh;
+    box-shadow: 0 0 40px rgba(0,0,0,0.04);
+  }
+
+  /* Brand bar */
+  .brand-bar {
+    background: #ffffff;
+    padding: 14px 20px;
+    border-bottom: 1px solid #eaecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .brand-bar .logo {
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    color: #E31837;
+  }
+  .brand-bar .logo span { color: #005DAA; }
+  .secure {
+    font-size: 11px;
+    color: #5a6470;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+  }
+  .secure::before {
+    content: "🔒";
+    font-size: 12px;
+  }
+
+  /* Progress */
+  .progress {
+    background: #fff7e8;
+    border-bottom: 1px solid #f3e3bd;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #8a5a00;
+    font-weight: 600;
+  }
+  .progress strong { color: #5a3a00; }
+
+  /* Hero */
+  .hero {
+    padding: 24px 20px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  }
+  .tag {
+    display: inline-block;
+    background: #E31837;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #0e1117;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  h1 .amount { color: #E31837; }
+  .sub {
+    font-size: 14px;
+    color: #4a5560;
+    margin-bottom: 18px;
+  }
+
+  /* Card image */
+  .card-img {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto 18px;
+    background: linear-gradient(135deg, #E31837 0%, #b8132c 100%);
+    border-radius: 12px;
+    padding: 22px 20px;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(227, 24, 55, 0.25);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-img::before {
+    content: "";
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 120px;
+    height: 120px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .card-img .brand-line {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-bottom: 6px;
+  }
+  .card-img .amt {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+  .card-img .label {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Primary CTA */
+  .cta-wrap { padding: 0 20px; }
+  .cta {
+    display: block;
+    width: 100%;
+    background: #E31837;
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(227, 24, 55, 0.3);
+    transition: transform 0.1s;
+  }
+  .cta:active { transform: scale(0.98); }
+  .cta-sub {
+    text-align: center;
+    font-size: 12px;
+    color: #6a7480;
+    margin-top: 10px;
+    margin-bottom: 24px;
+  }
+
+  /* Steps */
+  .steps {
+    padding: 24px 20px;
+    background: #ffffff;
+  }
+  .steps h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0e1117;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: #005DAA;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .step-body { flex: 1; padding-top: 3px; }
+  .step-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0e1117;
+    margin-bottom: 3px;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: #5a6470;
+    line-height: 1.45;
+  }
+
+  /* Trust row */
+  .trust {
+    padding: 18px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #eaecef;
+    border-bottom: 1px solid #eaecef;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    gap: 8px;
+  }
+  .trust-item .num {
+    font-size: 18px;
+    font-weight: 800;
+    color: #005DAA;
+    display: block;
+  }
+  .trust-item .lbl {
+    font-size: 10px;
+    color: #5a6470;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Second CTA */
+  .cta-wrap-2 {
+    padding: 24px 20px;
+    background: #ffffff;
+  }
+
+  /* FAQ */
+  .faq {
+    padding: 24px 20px;
+    background: #ffffff;
+    border-top: 1px solid #eaecef;
+  }
+  .faq h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0e1117;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .faq-item {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .faq-q {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0e1117;
+    margin-bottom: 6px;
+  }
+  .faq-a {
+    font-size: 13px;
+    color: #4a5560;
+    line-height: 1.5;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 20px;
+    background: #f4f6f8;
+    text-align: center;
+    border-top: 1px solid #eaecef;
+  }
+  .footer p {
+    font-size: 10px;
+    color: #6a7480;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .footer a {
+    color: #005DAA;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand-bar">
+    <div class="logo">COST<span>CO</span></div>
+    <div class="secure">Secure</div>
+  </div>
+
+  <div class="progress">Step <strong>2 of 2</strong> — Finish to claim your reward</div>
+
+  <div class="hero">
+    <div class="tag">Limited Reward Slots</div>
+    <h1>Get <span class="amount">$750</span> Towards Your Next Costco Shop</h1>
+    <p class="sub">You've been selected to participate in the Costco Shopping Reward Program. Complete the steps below to claim.</p>
+
+    <div class="card-img">
+      <div class="brand-line">COSTCO REWARD</div>
+      <div class="amt">$750.00</div>
+      <div class="label">SHOPPING CREDIT</div>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <a href="https://linkthem.net/aff_c?offer_id=1402&aff_id=23543&source=coste" class="cta">Claim My $750 Reward →</a>
+    <p class="cta-sub">Takes about 5–10 minutes to complete</p>
+  </div>
+
+  <div class="steps">
+    <h2>How It Works</h2>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Click "Claim My Reward"</div>
+        <div class="step-desc">Tap the red button above to start your verification.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Answer a Quick Flash Poll</div>
+        <div class="step-desc">Confirm a few details about your shopping habits — takes under a minute.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Complete 3 to 5 Sponsored Deals</div>
+        <div class="step-desc">Sign up for partner offers you like. Most are free trials or quick sign-ups. This is what unlocks your reward.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Enjoy $750 at Costco</div>
+        <div class="step-desc">Use it in-store or online toward your next shopping trip.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="trust-item">
+      <span class="num">12k+</span>
+      <span class="lbl">Claimed</span>
+    </div>
+    <div class="trust-item">
+      <span class="num">4.8★</span>
+      <span class="lbl">Rated</span>
+    </div>
+    <div class="trust-item">
+      <span class="num">$750</span>
+      <span class="lbl">Reward</span>
+    </div>
+  </div>
+
+  <div class="cta-wrap-2">
+    <a href="https://linkthem.net/aff_c?offer_id=1402&aff_id=23543&source=coste" class="cta">Continue to Claim →</a>
+    <p class="cta-sub">US, UK, CA, AU residents 18+</p>
+  </div>
+
+  <div class="faq">
+    <h2>Frequently Asked</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">Is this really free?</div>
+      <div class="faq-a">Yes. You complete 3 to 5 sponsored partner deals to qualify — most are free trials or quick sign-ups. No upfront cost from us.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Do I have to be a Costco member?</div>
+      <div class="faq-a">No membership required to claim. The reward can be used at Costco once received.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How long does it take?</div>
+      <div class="faq-a">Most people finish the steps in 5 to 10 minutes. Reward delivery follows once your sponsored deals are confirmed.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Who can claim this?</div>
+      <div class="faq-a">Anyone 18+ residing in the United States, United Kingdom, Canada, or Australia.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What if I don't see the reward right away?</div>
+      <div class="faq-a">Sponsored deal confirmations can take time to process. Make sure all required steps are completed.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><strong>Disclaimer:</strong> This site is not affiliated with, endorsed by, or sponsored by Costco Wholesale Corporation. Costco is a registered trademark of its respective owner. This is a promotional reward program operated by an independent third-party advertiser. Upon completion of purchase and program requirements, participants receive the reward listed.</p>
+    <p>By continuing, you agree to the <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a> of the offer provider.</p>
+    <p>© 2026 — All rights reserved.</p>
+  </div>
+
+</div>
+</body>
+</html>
